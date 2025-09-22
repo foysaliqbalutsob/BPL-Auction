@@ -1,10 +1,13 @@
 import React from 'react';
+import SelectIndividualCard from './SelectIndividualCard';
 
-const SelectPlayer = () => {
+const SelectPlayer = ({myPlayer,removePlayer}) => {
+    console.log(myPlayer)
     return (
         <div>
-            <h1>ok</h1>
-            
+            {
+                myPlayer.map(player =><SelectIndividualCard player ={player } removePlayer={removePlayer} ></SelectIndividualCard>)
+            }
         </div>
     );
 };

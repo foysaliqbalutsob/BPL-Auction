@@ -1,20 +1,32 @@
 import React, { useState } from 'react';
 import userImg from '../../assets/user 1.png'
 import countryImg from '../../assets/Vector.png'
+import { toast } from 'react-toastify';
 
-const SinglePlayer = ({player, setAvailableBalance,availableBalance}) => {
+const SinglePlayer = ({player, setAvailableBalance,availableBalance,setMyPlayer,myPlayer }) => {
     const [isSelected,  setIsSelected] = useState(false);
 
-    const handleSelect = (price)=>{
+    const handleSelect = (player)=>{
+        // console.log(player)
         const mainPrice = availableBalance;
-        if(mainPrice<price){
-           alert("Not enough Coin!!")
+        if(mainPrice<player.price){
+           toast("Not enough Coin!!")
            return;
+        }
+        if(myPlayer.length===6){
+            toast("6 players already selected");
+            return;
+
         }
         
         setIsSelected(true);
-        setAvailableBalance( availableBalance-price);
-        console.log(availableBalance);
+        setAvailableBalance( availableBalance-player.price);
+        
+        const newMyPlayer = [...myPlayer,player];
+       setMyPlayer(newMyPlayer)
+        console.log(newMyPlayer);
+        
+
 
     }
 
@@ -63,7 +75,7 @@ const SinglePlayer = ({player, setAvailableBalance,availableBalance}) => {
                             <div className="card-actions justify-between items-center">
                                 <p className='font-bold'>Price:{price}</p>
             
-                            <button disabled={isSelected} onClick={()=> {handleSelect(price)
+                            <button disabled={isSelected} onClick={()=> {handleSelect(player)
                                 
 
                             }} className="btn ">{isSelected===true?"Selected":"Choose Player" }</button>

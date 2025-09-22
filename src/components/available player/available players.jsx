@@ -3,7 +3,7 @@ import React, { use } from 'react';
 import SinglePlayer from './SinglePlayer';
 
 
-const AvailablePlayers  = ({playersPromise, setAvailableBalance,availableBalance}) => {
+const AvailablePlayers  = ({playersPromise, setAvailableBalance,availableBalance,setMyPlayer,myPlayer}) => {
 
     const PlayersData = use(playersPromise)
     // console.log(PlayersData);
@@ -16,6 +16,8 @@ const AvailablePlayers  = ({playersPromise, setAvailableBalance,availableBalance
             {
                 PlayersData.map(player=><SinglePlayer setAvailableBalance={setAvailableBalance}
                     availableBalance={availableBalance}
+                    setMyPlayer={setMyPlayer}
+                    myPlayer ={myPlayer}
                      player= {player}></SinglePlayer>)
                 
                 
